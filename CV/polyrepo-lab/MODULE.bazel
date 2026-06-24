@@ -1,0 +1,29 @@
+"""
+polyrepo-lab — a polyglot monorepo built entirely with Bazel.
+
+This MODULE.bazel file is the root of the workspace (bzlmod). For now it only
+declares the module itself. We will add one `bazel_dep(...)` line per language
+ruleset as we add each service, so you can see exactly what each one pulls in.
+"""
+
+module(
+    name = "polyrepo_lab",
+    version = "0.1.0",
+)
+
+# --- external dependencies (added incrementally) ---
+
+# Go: the ruleset that teaches Bazel how to build Go, plus gazelle which
+# auto-generates BUILD files for Go code so you don't write them by hand.
+bazel_dep(name = "rules_go", version = "0.50.1")
+bazel_dep(name = "gazelle", version = "0.39.1")
+
+# Download a *hermetic* Go toolchain. Note: you do NOT need Go installed on
+# your machine — Bazel fetches this exact version and uses it. That's
+# hermeticity (concept #5) applied to the compiler itself.
+go_sdk = use_extension("@rules_go//go:extensions.bzl", "go_sdk")
+go_sdk.download(version = "1.23.1")
+
+# bazel_dep(name = "rules_rust", version = "...")   # added with the Rust CLI
+# bazel_dep(name = "rules_python", version = "...") # added with the Python tool
+# bazel_dep(name = "protobuf", version = "...")     # added with the shared proto

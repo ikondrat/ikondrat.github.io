@@ -1,0 +1,13 @@
+# .bazelrc — flags applied to every bazel invocation in this repo.
+# Keeping these here (instead of typing them on the command line) is itself a
+# hermeticity practice: everyone on the repo gets the same flags.
+
+# Use the modern dependency system (bzlmod / MODULE.bazel) and ignore the
+# legacy WORKSPACE file. Default-on in Bazel 7+, but explicit is clearer.
+common --enable_bzlmod
+
+# Show timing so you can see what Bazel is actually doing.
+build --show_timestamps
+
+# Make test output show up when a test fails (great while learning).
+test --test_output=errors
