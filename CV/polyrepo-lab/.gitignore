@@ -1,6 +1,0 @@
-# Bazel creates these symlinks in the repo root pointing at its output tree.
-# They must never be committed.
-/bazel-*
-
-# OS / editor noise
-.DS_Store

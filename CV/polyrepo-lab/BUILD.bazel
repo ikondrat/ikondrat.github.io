@@ -1,6 +1,0 @@
-load("@gazelle//:def.bzl", "gazelle")
-
-# This directive tells gazelle the Go import prefix for the whole repo, so it
-# can generate correct `importpath` values in every Go BUILD file.
-# gazelle:prefix github.com/kondrat/polyrepo-lab
-gazelle(name = "gazelle")
