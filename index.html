@@ -2,144 +2,124 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Kondrat Shmoylov CV</title>
-  <meta name="description" content="CV of Kondrat Shmoylov, Senior Software Engineer in Zurich: computer vision and robotics data tooling, TypeScript and Python.">
+  <title>Kondrat Shmoylov</title>
+  <meta name="description" content="Kondrat Shmoylov, senior software engineer in Zurich. Tools for computer vision and robotics data.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- Fonts come from Google Fonts. To change them, edit this link and the
-       two font variables at the top of cv.css. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600">
 
-  <!-- All styling lives in cv.css. This file holds only the content. -->
-  <link rel="stylesheet" href="cv.css">
+  <!-- All styling lives in site.css. This file holds only the content. -->
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
+<div class="page">
 
-  <!-- ============================== HEADER ============================== -->
-  <header class="header">
-    <div>
-      <h1>Kondrat Shmoylov</h1>
-      <p class="headline">Senior Software Engineer, Computer Vision &amp; Robotics Data Tooling</p>
-    </div>
-    <ul class="contact">
-      <li><a href="mailto:kondrat.shmoylov@gmail.com">kondrat.shmoylov@gmail.com</a></li>
-      <!-- PHONE -->  <!-- kept out of the public page; see build.sh -->
-      <li><a href="https://linkedin.com/in/kondratshmoylov">linkedin.com/in/kondratshmoylov</a></li>
-      <li><a href="https://github.com/ikondrat">github.com/ikondrat</a></li>
-      <li>Zurich, Switzerland</li>
-      <!-- Shown in the browser only, never in the PDF. -->
-      <li class="download"><a href="cv.pdf">Download PDF</a></li>
+  <nav class="site-nav">
+    <a class="site-name" href="./" aria-current="page">Kondrat Shmoylov</a>
+    <ul>
+      <li><a href="work/">Work</a></li>
+      <li><a href="cv/">CV</a></li>
     </ul>
+  </nav>
+
+  <!-- =============================== INTRO =============================== -->
+  <header class="intro">
+    <img class="photo" src="photo.jpg" width="480" height="480" alt="Portrait of Kondrat Shmoylov">
+    <h1>Kondrat Shmoylov</h1>
+    <p class="lead">
+      Senior software engineer in Zurich. I build tools for computer vision and robotics data,
+      from the TypeScript interface to the Python backend.
+    </p>
+    <p>
+      For more than 20 years I have built software products and the engineering systems that let
+      teams ship them reliably: products used by millions at Yandex, a regulated fintech platform
+      at Crowdhouse, where I led a team of 10+ engineers, and now LightlyStudio, an open-source
+      platform for curating and labeling computer vision and robotics datasets.
+    </p>
+    <p>
+      I returned to a hands-on role by choice. I do my best work close to both the code and the
+      product: making architecture decisions, removing delivery bottlenecks and turning unclear
+      requirements into maintainable systems.
+    </p>
   </header>
 
-  <!-- <main> holds the profile and the experience: the wide column on the web. -->
-  <main>
-
-  <!-- ============================== PROFILE ============================= -->
-  <section class="profile">
-    <h2>Profile</h2>
-    <p>
-      Engineer in Zurich with more than 20 years of building complex software products and the
-      engineering systems that let teams ship them reliably. Worked on products used by millions
-      at Yandex, led engineering for a regulated fintech platform at Crowdhouse, and now build
-      LightlyStudio, an open-source platform for computer vision and robotics data, across the
-      Svelte/TypeScript interface and the Python backend. I returned to a hands-on role by choice:
-      I do my best work close to both the code and the product.
-    </p>
+  <!-- ============================ SELECTED WORK ========================== -->
+  <!-- Each row links to a section of work/index.html.
+       Link classes add an icon: "go" = arrow right (a page of this site),
+       "ext" = arrow up-right (another website). -->
+  <section>
+    <h2>Selected work</h2>
+    <ul class="rows">
+      <li>
+        <span class="label">Lightly</span>
+        <div>
+          <h3><a class="go" href="work/#point-clouds">3D point cloud labeling for robotics data</a></h3>
+          <p>Cuboid annotation, multi-frame accumulation and camera projection, built with Three.js.</p>
+        </div>
+      </li>
+      <li>
+        <span class="label">Lightly</span>
+        <div>
+          <h3><a class="go" href="work/#mcap">Smooth playback of very large MCAP recordings</a></h3>
+          <p>Camera and LiDAR data read live from cloud storage, without noticeable delay.</p>
+        </div>
+      </li>
+      <li>
+        <span class="label">Lightly</span>
+        <div>
+          <h3><a class="go" href="work/#lightly-studio">LightlyStudio, from first version to open source</a></h3>
+          <p>Wrote most of the initial version ahead of its public release in October 2025.</p>
+        </div>
+      </li>
+      <li>
+        <span class="label">Crowdhouse</span>
+        <div>
+          <h3><a class="go" href="work/#crowdhouse">GraphQL federation and engineering leadership</a></h3>
+          <p>Let each team deploy on its own, then led a cross-functional team of 10+ engineers.</p>
+        </div>
+      </li>
+    </ul>
+    <a class="more go" href="work/">All work</a>
   </section>
 
-  <!-- ============================ EXPERIENCE ============================ -->
-  <!-- To add a job: copy one whole <article class="job"> … </article> block.
-       The dash before the company name is added by the stylesheet.
-       The company name links to the company's website. -->
+  <!-- ============================= EXPERIENCE ============================ -->
   <section>
     <h2>Experience</h2>
-
-    <article class="job">
-      <header>
-        <h3>Senior Full-Stack Engineer, Computer Vision &amp; Robotics Data <span class="company"><a href="https://lightly.ai/">Lightly AI</a></span></h3>
-        <time>Apr 2024 – Present</time>
-      </header>
-      <p class="stack">TypeScript, Svelte 5, SvelteKit, Three.js, TanStack Query, Python, FastAPI, SQLModel, DuckDB, PostgreSQL, MCAP, ROS 2 data</p>
-      <ul>
-        <li>Wrote most of the initial version of LightlyStudio, an open-source platform for curating, labeling and debugging computer vision and robotics datasets, ahead of its public release in October 2025. Over 340 merged changes since.</li>
-        <li>Designed the application architecture of the enterprise edition: how it integrates the open-source package, how authentication works and how the auth context is propagated through the application. Built user management and the admin dashboard on top.</li>
-        <li>Researched how robotics teams curate and label LiDAR and camera data, then built the point cloud workflow with Three.js: cuboid annotation with heading, multi-frame point cloud accumulation, RGB projection from cameras onto the point cloud, annotations projected onto synchronized camera views, an object track timeline, and undo/redo for 3D annotations.</li>
-        <li>Made very large MCAP recordings play back smoothly, reading camera and LiDAR data live from cloud storage, through parallel reads, caching of decoded frames and point clouds, and indexing of recordings in S3.</li>
-        <li>Also built video support, text and image search over CLIP embeddings, and the model evaluation workflow.</li>
-        <li>Set up the repository so AI coding agents read our coding guidelines before editing a file, and use agentic tooling in daily work. Maintain CI/CD and Docker builds, and mentor engineers on backend design and testing.</li>
-      </ul>
-    </article>
-
-    <article class="job">
-      <header>
-        <h3>Engineering Manager / Senior Software Engineer <span class="company"><a href="https://crowdhouse.ch/">Crowdhouse AG</a></span></h3>
-        <time>Nov 2019 – Feb 2024</time>
-      </header>
-      <p class="stack">TypeScript, GraphQL, Go, Python, AWS (SQS, CodePipeline), Snowflake, Docker, GitLab CI</p>
-      <ul>
-        <li>Introduced GraphQL federation across teams, which let each team deploy on its own and made incidents easier to isolate.</li>
-        <li>Promoted to Engineering Manager in June 2021. Led a cross-functional team of 10+ engineers while still writing code, hired and onboarded 6+ engineers, and introduced 1:1s, performance reviews and a career progression framework.</li>
-        <li>Led the Propportunity launch, agreeing scope, order of work and trade-offs with product and management and delivering across several dependent workstreams.</li>
-        <li>Shipped Crowdhouse's first LLM feature, a recommendation service, from idea to production with monitoring and alerting.</li>
-        <li>Ran incident response and post-mortems for a regulated product that needed a full audit trail.</li>
-      </ul>
-    </article>
-
-    <article class="job">
-      <header>
-        <h3>Software Engineer / Front End Engineer <span class="company"><a href="https://www.swisspeers.ch/">swisspeers</a>, <a href="https://www.holidaycheckgroup.com/">HolidayCheck</a>, <a href="https://nezasa.com/">Nezasa</a></span></h3>
-        <time>Feb 2016 – Sep 2019</time>
-      </header>
-      <p class="stack">TypeScript, React, Ember, Node.js, Scala, C# / .NET, PostgreSQL, MongoDB, Azure</p>
-      <ul>
-        <li><strong>swisspeers</strong> (Nov 2018 – Sep 2019): shipped product features for a Swiss SME lending platform in a regulated fintech environment.</li>
-        <li><strong>HolidayCheck</strong> (Mar – Jul 2018): joined a small team building a new cruise-travel product from zero (architecture and web app).</li>
-        <li><strong>Nezasa</strong> (Feb 2016 – Feb 2018): owned the travel platform's frontend, introduced TDD and CI, delivered a new Ember CLI version.</li>
-      </ul>
-    </article>
-
-    <article class="job">
-      <header>
-        <h3>Team Lead / Head of Front End <span class="company"><a href="https://yandex.com/">Yandex LLC</a></span></h3>
-        <time>Oct 2007 – Feb 2016</time>
-      </header>
-      <p class="stack">JavaScript, Python, Java, Lua, XSL</p>
-      <ul>
-        <li>Cut core page response time from about 1s to 0.2s by moving rendering to server-side V8, on services handling hundreds of millions of requests a day.</li>
-        <li>Joined as an individual contributor and became Head of Front End for Yandex Music and Maps. Built several teams and introduced Scrum and coding guidelines.</li>
-      </ul>
-    </article>
+    <ul class="rows compact">
+      <li>
+        <span class="label">2024 – now</span>
+        <p>Senior Full-Stack Engineer <span class="where">· Lightly</span></p>
+      </li>
+      <li>
+        <span class="label">2019 – 2024</span>
+        <p>Engineering Manager, Senior Software Engineer <span class="where">· Crowdhouse</span></p>
+      </li>
+      <li>
+        <span class="label">2016 – 2019</span>
+        <p>Software Engineer, Front End Engineer <span class="where">· swisspeers, HolidayCheck, Nezasa</span></p>
+      </li>
+      <li>
+        <span class="label">2007 – 2016</span>
+        <p>Team Lead, Head of Front End <span class="where">· Yandex</span></p>
+      </li>
+    </ul>
+    <a class="more go" href="cv/">Full CV</a>
   </section>
 
-  </main>
-
-  <!-- ======================== SKILLS & EDUCATION ======================== -->
-  <!-- One row = one <dt> (label) followed by one <dd> (text). -->
-  <section class="divided">
-    <h2>Skills &amp; Education</h2>
-    <dl>
-      <dt>Programming</dt>
-      <dd>TypeScript/JavaScript, Python (FastAPI, SQLModel, PyTorch, pytest), Go, SQL; Svelte, Three.js, React, Node.js, GraphQL.</dd>
-
-      <dt>3D &amp; robotics</dt>
-      <dd>Point clouds and LiDAR, cuboid annotation, camera-to-point-cloud projection, MCAP, ROS 2 data.</dd>
-
-      <dt>AI tooling</dt>
-      <dd>AI coding agents and agentic workflows, LLM applications, model and prompt evaluation, embedding search (CLIP).</dd>
-
-      <dt>Infrastructure</dt>
-      <dd>AWS, Docker, Kubernetes, GitHub Actions, GitLab CI, Snowflake, DuckDB, PostgreSQL.</dd>
-
-      <dt>Languages</dt>
-      <dd>English (fluent), German (B2), Russian (native), Spanish (basic).</dd>
-
-      <dt>Education</dt>
-      <dd>M.Sc. in Applied Mathematics and Computer Science, South Ural State University, 1998 – 2003</dd>
-    </dl>
+  <!-- =============================== CONTACT ============================= -->
+  <section>
+    <h2>Contact</h2>
+    <ul class="links">
+      <li><a href="mailto:kondrat.shmoylov@gmail.com">kondrat.shmoylov@gmail.com</a></li>
+      <li><a class="ext" href="https://linkedin.com/in/kondratshmoylov">LinkedIn</a></li>
+      <li><a class="ext" href="https://github.com/ikondrat">GitHub</a></li>
+    </ul>
   </section>
 
+  <footer class="site-footer">Zurich, Switzerland</footer>
+
+</div>
 </body>
 </html>

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Prints index.html to a PDF with headless Chrome.
+# Prints cv/index.html to a PDF with headless Chrome.
 #
-#   ./build.sh                          -> cv.pdf          (public, no phone number)
+#   ./build.sh                          -> cv/cv.pdf       (public, no phone number)
 #   PHONE="+41 00 000 00 00" ./build.sh -> cv-private.pdf  (adds the phone number)
 #   ./build.sh name.pdf                 -> name.pdf
 #
@@ -11,15 +11,15 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
-SOURCE="index.html"
-OUTPUT="${1:-cv.pdf}"
+SOURCE="cv/index.html"
+OUTPUT="${1:-cv/cv.pdf}"
 PROFILE="$(mktemp -d)"
-trap 'rm -rf "$PROFILE" .private.html' EXIT
+trap 'rm -rf "$PROFILE" cv/.private.html' EXIT
 
 if [[ -n "${PHONE:-}" ]]; then
-  SOURCE=".private.html"
+  SOURCE="cv/.private.html"
   OUTPUT="${1:-cv-private.pdf}"
-  sed "s|<!-- PHONE -->.*|<li>$PHONE</li>|" index.html > "$SOURCE"
+  sed "s|<!-- PHONE -->.*|<li>$PHONE</li>|" cv/index.html > "$SOURCE"
 fi
 
 "$CHROME" \

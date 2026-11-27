@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Work · Kondrat Shmoylov</title>
+  <meta name="description" content="Selected work by Kondrat Shmoylov: LightlyStudio, 3D point cloud labeling, MCAP playback, GraphQL federation at Crowdhouse, rendering at Yandex.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600">
+
+  <!-- All styling lives in site.css. This file holds only the content. -->
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<div class="page">
+
+  <nav class="site-nav">
+    <a class="site-name" href="../">Kondrat Shmoylov</a>
+    <ul>
+      <li><a href="./" aria-current="page">Work</a></li>
+      <li><a href="../cv/">CV</a></li>
+    </ul>
+  </nav>
+
+  <header class="intro">
+    <h1>Work</h1>
+    <p class="lead">A few things I have built or led, most recent first.</p>
+  </header>
+
+  <!-- To add a piece of work: copy one whole <article class="case"> … </article>
+       block and give it its own id. The home page links to these ids.
+       Pictures live in work/images/.
+       Link classes add an icon: "ext" = arrow up-right (another website),
+       "stars" = a star in front of a GitHub star count. -->
+
+  <!-- ============================ LIGHTLYSTUDIO ========================== -->
+  <article class="case" id="lightly-studio">
+    <span class="label">Lightly · 2024 – now</span>
+    <h2>LightlyStudio, from first version to open source</h2>
+    <figure>
+      <img src="images/lightly-studio.jpg" width="1440" height="815" alt="LightlyStudio showing a grid of videos, filters on the left and an embedding plot on the right">
+      <figcaption>A video dataset in LightlyStudio next to its embedding plot.</figcaption>
+    </figure>
+    <p>
+      LightlyStudio is an open-source platform for curating, labeling and debugging computer
+      vision and robotics datasets, with a SvelteKit and TypeScript frontend and a Python and
+      FastAPI backend.
+    </p>
+    <ul>
+      <li>Wrote most of the initial version ahead of its public release in October 2025.</li>
+      <li>Over 340 merged changes since, across the Svelte 5 frontend and the FastAPI/SQLModel backend.</li>
+      <li>Also built video support, text and image search over CLIP embeddings, and the model evaluation workflow.</li>
+    </ul>
+    <p class="stack">TypeScript, Svelte 5, SvelteKit, TanStack Query, Python, FastAPI, SQLModel, DuckDB, PostgreSQL</p>
+    <ul class="links">
+      <li><a class="ext" href="https://github.com/lightly-ai/lightly-studio">Source on GitHub</a></li>
+      <li><a class="ext" href="https://docs.lightly.ai/studio/">Documentation</a></li>
+      <li><a class="stars" href="https://github.com/lightly-ai/lightly-studio/stargazers" aria-label="More than 900 stars on GitHub">900+</a></li>
+    </ul>
+  </article>
+
+  <!-- ============================ POINT CLOUDS =========================== -->
+  <article class="case" id="point-clouds">
+    <span class="label">Lightly · LightlyStudio</span>
+    <h2>3D point cloud labeling for robotics data</h2>
+    <!-- A picture goes here: copy the <figure> block from the case study above. -->
+    <p>
+      Robotics teams work with LiDAR and camera data together. I researched how they curate and
+      label it, then built the point cloud workflow in LightlyStudio with Three.js.
+    </p>
+    <ul>
+      <li>Cuboid annotation with heading.</li>
+      <li>Multi-frame point cloud accumulation.</li>
+      <li>RGB projection from cameras onto the point cloud.</li>
+      <li>Annotations projected onto synchronized camera views.</li>
+      <li>An object track timeline.</li>
+      <li>Undo and redo for 3D annotations.</li>
+    </ul>
+    <p class="stack">TypeScript, Three.js, Svelte 5</p>
+  </article>
+
+  <!-- ================================ MCAP =============================== -->
+  <article class="case" id="mcap">
+    <span class="label">Lightly · LightlyStudio</span>
+    <h2>Smooth playback of very large MCAP recordings</h2>
+    <!-- A picture goes here: copy the <figure> block from the case study above. -->
+    <p>
+      Recordings from robots are stored as MCAP files and can be very large. I made them play
+      back smoothly while camera and LiDAR data is read live from cloud storage, without
+      noticeable delay.
+    </p>
+    <ul>
+      <li>Parallel reads from cloud storage.</li>
+      <li>Caching of decoded frames and point clouds.</li>
+      <li>Indexing of recordings in S3.</li>
+    </ul>
+    <p class="stack">Python, FastAPI, TypeScript, MCAP, ROS 2 data, S3</p>
+  </article>
+
+  <!-- ============================= ENTERPRISE ============================ -->
+  <article class="case" id="enterprise">
+    <span class="label">Lightly · LightlyStudio</span>
+    <h2>Architecture of the enterprise edition</h2>
+    <figure>
+      <img src="images/enterprise-user-management.png" width="1364" height="822" loading="lazy" alt="The User Management screen: an invite form and a table of users with their roles">
+      <figcaption>User management in the enterprise edition.</figcaption>
+    </figure>
+    <p>Designed the application architecture of the enterprise edition of LightlyStudio.</p>
+    <ul>
+      <li>How the enterprise product integrates the open-source package.</li>
+      <li>How authentication works and how the auth context is propagated through the application.</li>
+      <li>User management and the admin dashboard, built on top.</li>
+    </ul>
+    <p class="stack">Python, FastAPI, SQLModel, PostgreSQL, TypeScript, SvelteKit</p>
+  </article>
+
+  <!-- ============================= CROWDHOUSE ============================ -->
+  <article class="case" id="crowdhouse">
+    <span class="label">Crowdhouse · 2019 – 2024</span>
+    <h2>GraphQL federation and engineering leadership</h2>
+    <p>
+      Crowdhouse is a Swiss real estate crowdfunding platform, a regulated fintech product. I
+      joined as a senior engineer and became Engineering Manager in June 2021.
+    </p>
+    <ul>
+      <li>Introduced GraphQL federation across teams, which let each team deploy on its own and made incidents easier to isolate.</li>
+      <li>Led a cross-functional team of 10+ engineers while still writing code, hired and onboarded 6+ engineers, and introduced 1:1s, performance reviews and a career progression framework.</li>
+      <li>Shipped the first LLM feature, a recommendation service, from idea to production with monitoring and alerting.</li>
+      <li>Presented “Lightweight Design System”, a case study on building a scalable frontend design system, at Frontend Best Practices 2021.</li>
+    </ul>
+    <p class="stack">TypeScript, GraphQL, Go, Python, AWS, Snowflake, Docker, GitLab CI</p>
+  </article>
+
+  <!-- =============================== YANDEX ============================== -->
+  <article class="case" id="yandex">
+    <span class="label">Yandex · 2007 – 2016</span>
+    <h2>Faster pages at Yandex scale</h2>
+    <p>Joined as an individual contributor and became Head of Front End for Yandex Music and Maps.</p>
+    <ul>
+      <li>Cut core page response time from about 1s to 0.2s by moving rendering to server-side V8, on services handling hundreds of millions of requests a day.</li>
+      <li>Built several teams and introduced Scrum and coding guidelines.</li>
+    </ul>
+    <p class="stack">JavaScript, Python, Java, Lua, XSL</p>
+  </article>
+
+  <footer class="site-footer">
+    <a href="../">Home</a> · <a href="../cv/">CV</a>
+  </footer>
+
+</div>
+</body>
+</html>
