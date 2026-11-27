@@ -180,27 +180,107 @@ dl {
 
 dt { font-weight: 600; }
 
-/* ---------------------------- SCREEN PREVIEW ----------------------------- */
-/* Only affects how the page looks in the browser, not the PDF. */
+/* ------------------------------- WEB PAGE -------------------------------- */
+/* Everything below changes only how the page looks in a browser: bigger text,
+   and a layout that adapts to the window. The PDF always uses SETTINGS above. */
 .download { display: none; }
 
 @media screen {
+  :root {
+    --size-name: clamp(34px, 7vw, 50px);
+    --size-headline: 19px;
+    --size-job: 20px;
+    --size-body: 16px;
+    --size-small: 15px;
+    --size-stack: 14px;
+    --size-section: 12.5px;
+
+    --page-margin: clamp(20px, 6vw, 64px);
+    --line: 1.55;
+    --gap-section: 30px;
+    --gap-job: 22px;
+    --gap-bullet: 6px;
+    --label-width: 150px;
+  }
+
   html { background: #e8ebec; }
+
   body {
-    min-height: 297mm;
-    margin: 24px auto;
+    width: auto;
+    max-width: 860px;
+    margin: 32px auto 96px;
+    padding-bottom: 56px;
     box-shadow: 0 2px 16px rgb(0 0 0 / 0.15);
   }
+
+  .header {
+    gap: 24px;
+    padding: 40px 0 24px;
+  }
+  .headline { margin-top: 6px; }
+  .contact { line-height: 1.6; }
+  .contact a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  h2 { margin-bottom: 10px; }
+  section.divided {
+    margin-top: 30px;
+    padding-top: 22px;
+  }
+
+  .job header { gap: 16px; }
+  .company { white-space: nowrap; }
+  .stack { margin: 6px 0 10px; }
+  .job li { padding-left: 18px; }
+  .job li::before {
+    top: calc((1lh - 5px) / 2);
+    width: 5px;
+    height: 5px;
+  }
+
+  dl { row-gap: 8px; }
+
   .download {
     display: block;
     position: fixed;
-    top: 16px;
-    right: 16px;
-    padding: 7px 14px;
-    border-radius: 4px;
-    font-size: 13px;
+    right: 20px;
+    bottom: 20px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 14px;
     font-weight: 500;
     color: #fff;
     background: var(--accent);
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.25);
   }
+}
+
+/* Phones and narrow windows: one column, edge to edge. */
+@media screen and (max-width: 700px) {
+  body {
+    margin: 0;
+    box-shadow: none;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-top: 28px;
+  }
+  .contact { text-align: left; }
+
+  .job header {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .company { white-space: normal; }
+
+  dl {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+  dd { margin-bottom: 12px; }
 }
