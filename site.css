@@ -59,6 +59,7 @@ a { color: inherit; }
 .site-nav ul {
   display: flex;
   gap: 24px;
+  margin-left: auto;      /* keeps the links on the right when there is no name */
   list-style: none;
 }
 .site-nav a {
