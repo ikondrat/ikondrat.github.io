@@ -14,11 +14,11 @@
 
   <!-- All styling lives in cv.css. This file holds only the content. -->
   <link rel="stylesheet" href="cv.css">
+
+  <!-- In a browser, fit.js sizes the text so the whole CV fits one screen. -->
+  <script src="fit.js" defer></script>
 </head>
 <body>
-
-  <!-- Shown in the browser only, never in the PDF. -->
-  <a class="download" href="cv.pdf">Download PDF</a>
 
   <!-- ============================== HEADER ============================== -->
   <header class="header">
@@ -32,11 +32,13 @@
       <li><a href="https://linkedin.com/in/kondratshmoylov">linkedin.com/in/kondratshmoylov</a></li>
       <li><a href="https://github.com/ikondrat">github.com/ikondrat</a></li>
       <li>Zurich, Switzerland</li>
+      <!-- Shown in the browser only, never in the PDF. -->
+      <li class="download"><a href="cv.pdf">Download PDF</a></li>
     </ul>
   </header>
 
   <!-- ============================== PROFILE ============================= -->
-  <section>
+  <section class="profile">
     <h2>Profile</h2>
     <p>
       Engineer in Zurich with more than 20 years of building complex software products and the
@@ -47,6 +49,8 @@
       I do my best work close to both the code and the product.
     </p>
   </section>
+
+  <main>
 
   <!-- ============================ EXPERIENCE ============================ -->
   <!-- To add a job: copy one whole <article class="job"> … </article> block.
@@ -135,6 +139,8 @@
       <dd>M.Sc. in Applied Mathematics and Computer Science, South Ural State University, 1998 – 2003</dd>
     </dl>
   </section>
+
+  </main>
 
 </body>
 </html>
