@@ -1,0 +1,5 @@
+# Everyone may read the whole site, search engines and AI crawlers included.
+User-agent: *
+Allow: /
+
+Sitemap: https://ikondrat.github.io/sitemap.xml
