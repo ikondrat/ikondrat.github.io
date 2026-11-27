@@ -5,6 +5,8 @@
 #   PHONE="+41 00 000 00 00" ./build.sh -> cv-private.pdf  (adds the phone number)
 #   ./build.sh name.pdf                 -> name.pdf
 #
+# Each run also rewrites cv/cv.md, the plain-text copy of the CV.
+#
 # The phone number is never stored in this folder's source files, because the
 # folder is published. cv-private.pdf is listed in .gitignore.
 set -euo pipefail
@@ -31,3 +33,10 @@ fi
   "file://$PWD/$SOURCE" 2>/dev/null
 
 echo "Wrote $PWD/$OUTPUT"
+
+# Keep the plain-text CV (cv/cv.md, read by AI agents) in step with the page.
+if command -v python3 >/dev/null; then
+  python3 cv/make-text.py
+else
+  echo "python3 not found: cv/cv.md was not updated"
+fi
