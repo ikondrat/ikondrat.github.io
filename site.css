@@ -74,13 +74,21 @@ a { color: inherit; }
 }
 
 /* --------------------------------- INTRO --------------------------------- */
-.intro { padding: 56px 0 8px; }
+.intro { padding: 40px 0 8px; }
+
+/* Photo and name side by side; the name drops below on a narrow phone. */
+.identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
 
 .photo {
   display: block;
-  width: 96px;
-  height: 96px;
-  margin-bottom: 24px;
+  flex: none;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   object-fit: cover;
 }
@@ -98,8 +106,42 @@ h1 {
   color: var(--ink);
 }
 
-.intro p + p { margin-top: 16px; }
-.intro .lead + p { margin-top: 28px; }
+.proof { margin-top: 14px; }
+
+/* Buttons under the introduction */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 24px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.button {
+  padding: 10px 18px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  color: #fff;
+  background: var(--accent);
+  text-decoration: none;
+}
+.button:hover { background: #17485a; }
+.button.secondary {
+  color: var(--accent);
+  background: #fff;
+}
+.button.secondary:hover { background: #eef3f4; }
+.actions .ext {
+  margin-left: 4px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.actions .ext:hover { text-decoration: underline; }
+
+/* Paragraphs of running text, as in the About section */
+.prose p { margin-top: 16px; }
+.prose h2 + p { margin-top: 20px; }
 
 /* ------------------------------- SECTIONS -------------------------------- */
 section { margin-top: 64px; }
@@ -302,7 +344,7 @@ figcaption {
 /* -------------------------------- PHONES --------------------------------- */
 @media (max-width: 600px) {
   body { font-size: 16px; }
-  .intro { padding-top: 32px; }
+  .intro { padding-top: 24px; }
   section { margin-top: 48px; }
   .rows > li { grid-template-columns: 1fr; }
   .rows .label { padding: 0 0 2px; }
