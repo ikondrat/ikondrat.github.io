@@ -1,6 +1,6 @@
 # Kondrat Shmoylov
 
-Senior Software Engineer, Computer Vision & Robotics Data Tooling
+Senior Full-Stack Engineer, Software Solution Architecture & Technical Leadership
 
 - kondrat.shmoylov@gmail.com
 - t.me/kondrat_shmoylov
