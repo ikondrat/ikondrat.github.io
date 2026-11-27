@@ -1,0 +1,200 @@
+/* ==========================================================================
+   CV styles
+   Everything you are likely to change is in the SETTINGS block below.
+   The rest of the file maps one HTML element to one style, top to bottom.
+   ========================================================================== */
+
+/* ------------------------------- SETTINGS -------------------------------- */
+:root {
+  /* Colours */
+  --accent: #1f5a6b;      /* top bar, headline, section titles, company, bullets */
+  --ink: #10181b;         /* name, job titles, skill labels */
+  --text: #28343a;        /* body text */
+  --text-soft: #3c484c;   /* contact details */
+  --muted: #5a676b;       /* dates and tech stack */
+  --rule: #d5dcde;        /* thin divider lines */
+
+  /* Fonts (loaded in cv.html from Google Fonts) */
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+
+  /* Font sizes */
+  --size-name: 40px;
+  --size-headline: 14px;
+  --size-job: 15px;
+  --size-body: 11.5px;
+  --size-small: 11px;     /* contact, dates, skills */
+  --size-stack: 10.5px;
+  --size-section: 10px;
+
+  /* Spacing */
+  --page-margin: 44px;    /* left and right edge of the sheet */
+  --line: 1.36;           /* line height of body text */
+  --gap-section: 13px;    /* space above a section title */
+  --gap-job: 5px;         /* space between two jobs */
+  --gap-bullet: 2.3px;    /* space between two bullets */
+  --label-width: 104px;   /* first column of the skills table */
+  --bar-height: 10px;     /* coloured bar at the top */
+}
+
+/* --------------------------------- PAGE ---------------------------------- */
+@page { size: A4; margin: 12mm 0; }
+@page :first { margin-top: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  width: 210mm;
+  padding: 0 var(--page-margin);
+  border-top: var(--bar-height) solid var(--accent);
+  font: 400 var(--size-body) / var(--line) var(--sans);
+  color: var(--text);
+  background: #fff;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* -------------------------------- HEADER --------------------------------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 25px 0 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+h1 {
+  font: 600 var(--size-name) / 1.1 var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.headline {
+  font-size: var(--size-headline);
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 2px 0 1px;
+  color: var(--accent);
+}
+
+.contact {
+  list-style: none;
+  text-align: right;
+  font-size: var(--size-small);
+  line-height: 1.475;
+  color: var(--text-soft);
+}
+
+/* ------------------------------- SECTIONS -------------------------------- */
+section { margin-top: var(--gap-section); }
+
+h2 {
+  margin-bottom: 4px;
+  font: 500 var(--size-section) / 1.6 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* A section with a divider line above it */
+section.divided {
+  margin-top: 15px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+
+/* --------------------------------- JOBS ---------------------------------- */
+.job {
+  padding-top: 4px;
+  break-inside: avoid;
+}
+.job + .job { margin-top: var(--gap-job); }
+
+.job header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+h3 {
+  font: 600 var(--size-job) / 1.3 var(--serif);
+  color: var(--ink);
+}
+
+.company {
+  font-weight: 500;
+  color: var(--accent);
+}
+.company::before { content: "— "; }
+
+time {
+  font-size: var(--size-small);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.stack {
+  margin: 5px 0;
+  font-size: var(--size-stack);
+  color: var(--muted);
+}
+
+/* -------------------------------- BULLETS -------------------------------- */
+.job ul { list-style: none; }
+
+.job li {
+  position: relative;
+  padding-left: 12px;
+}
+.job li + li { margin-top: var(--gap-bullet); }
+
+.job li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.48em;
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+}
+
+/* ----------------------------- SKILLS TABLE ------------------------------ */
+dl {
+  display: grid;
+  grid-template-columns: var(--label-width) 1fr;
+  row-gap: 2px;
+  font-size: var(--size-small);
+  color: var(--ink);
+}
+
+dt { font-weight: 600; }
+
+/* ---------------------------- SCREEN PREVIEW ----------------------------- */
+/* Only affects how the page looks in the browser, not the PDF. */
+.download { display: none; }
+
+@media screen {
+  html { background: #e8ebec; }
+  body {
+    min-height: 297mm;
+    margin: 24px auto;
+    box-shadow: 0 2px 16px rgb(0 0 0 / 0.15);
+  }
+  .download {
+    display: block;
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    padding: 7px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+    background: var(--accent);
+  }
+}

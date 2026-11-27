@@ -1,0 +1,5 @@
+# Never publish these
+template.pdf
+*-private.pdf
+.private.html
+.DS_Store

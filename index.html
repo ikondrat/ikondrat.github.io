@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Kondrat Shmoylov CV</title>
+  <meta name="description" content="CV of Kondrat Shmoylov, Senior Software Engineer in Zurich: TypeScript and AI tooling.">
+  <!-- The sheet is A4 wide (794px); this makes phones zoom out to fit it. -->
+  <meta name="viewport" content="width=850">
+
+  <!-- Fonts come from Google Fonts. To change them, edit this link and the
+       two font variables at the top of cv.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600">
+
+  <!-- All styling lives in cv.css. This file holds only the content. -->
+  <link rel="stylesheet" href="cv.css">
+</head>
+<body>
+
+  <!-- Shown in the browser only, never in the PDF. -->
+  <a class="download" href="cv.pdf">Download PDF</a>
+
+  <!-- ============================== HEADER ============================== -->
+  <header class="header">
+    <div>
+      <h1>Kondrat Shmoylov</h1>
+      <p class="headline">Senior Software Engineer, TypeScript &amp; AI Tooling</p>
+    </div>
+    <ul class="contact">
+      <li><a href="mailto:kondrat.shmoylov@gmail.com">kondrat.shmoylov@gmail.com</a></li>
+      <!-- PHONE -->  <!-- kept out of the public page; see build.sh -->
+      <li><a href="https://linkedin.com/in/kondratshmoylov">linkedin.com/in/kondratshmoylov</a></li>
+      <li><a href="https://github.com/ikondrat">github.com/ikondrat</a></li>
+      <li>Zurich, Switzerland</li>
+    </ul>
+  </header>
+
+  <!-- ============================== PROFILE ============================= -->
+  <section>
+    <h2>Profile</h2>
+    <p>
+      Engineer in Zurich who works from the TypeScript interface down to the platform underneath.
+      Introduced GraphQL federation at Crowdhouse so each team could ship on its own, cut page
+      response from 1s to 0.2s at Yandex, and now build the open-source Lightly Studio with AI
+      coding agents in the daily workflow. I prove architecture in code first, then agree API
+      boundaries so other teams can build on it.
+    </p>
+  </section>
+
+  <!-- ============================ EXPERIENCE ============================ -->
+  <!-- To add a job: copy one whole <article class="job"> … </article> block.
+       The dash before the company name is added by the stylesheet. -->
+  <section>
+    <h2>Experience</h2>
+
+    <article class="job">
+      <header>
+        <h3>Senior Software Engineer <span class="company">Lightly AI</span></h3>
+        <time>Mar 2024 – Present</time>
+      </header>
+      <p class="stack">TypeScript, Svelte, Python, FastAPI, DuckDB, PyTorch, CLIP, Docker, GitHub Actions</p>
+      <ul>
+        <li>Took Lightly Studio, an open-source tool for curating computer vision datasets, from an early prototype to a public release, working across the Python/FastAPI backend and the Svelte/TypeScript interface. Over 300 merged pull requests so far.</li>
+        <li>Extended the tool from images to video (indexing, playback, annotation overlays), so video datasets can be curated in the same place.</li>
+        <li>Added text and image search over CLIP embeddings, with threshold calibration and benchmarks, and filtering by regions selected on the embedding plot. Designed DuckDB-based data handling for large datasets.</li>
+        <li>Built the model evaluation workflow: users start an evaluation run and compare ground truth with predictions in a confusion matrix and per-run details. Added checks for prompt and threshold sensitivity and dataset drift, so results can be trusted in production.</li>
+        <li>Turned customer workflows into product features, working with ML researchers on what to build first and what to leave out.</li>
+        <li>Set up the repository so AI coding agents read our coding guidelines before editing a file, and use agentic tooling in daily work. Maintain CI/CD and Docker builds, and mentor engineers on backend design and testing.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <header>
+        <h3>Engineering Manager / Senior Software Engineer <span class="company">Crowdhouse AG</span></h3>
+        <time>Jun 2019 – Mar 2024</time>
+      </header>
+      <p class="stack">TypeScript, GraphQL, Go, Python, AWS (SQS, CodePipeline), Snowflake, Docker, GitLab CI</p>
+      <ul>
+        <li>Introduced GraphQL federation across teams, which let each team deploy on its own and made incidents easier to isolate.</li>
+        <li>Promoted to engineering manager after two years. Led 5–8 backend and full-stack engineers while still writing code: hiring, 1:1s, sprint and roadmap planning.</li>
+        <li>Led the Propportunity launch, agreeing scope, order of work and trade-offs with product and management and delivering across several dependent workstreams.</li>
+        <li>Shipped Crowdhouse's first LLM feature, a recommendation service, from idea to production with monitoring and alerting in the first release.</li>
+        <li>Ran incident response and post-mortems for a regulated product that needed a full audit trail.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <header>
+        <h3>Senior Software Engineer <span class="company">Swisspeers AG, HolidayCheck AG, Nezasa AG</span></h3>
+        <time>Feb 2016 – Sep 2019</time>
+      </header>
+      <p class="stack">TypeScript, React, Node.js, Scala, C# / .NET, PostgreSQL, MongoDB, Azure</p>
+      <ul>
+        <li>Rewrote and modernised web platforms at three Swiss product companies (SPA migrations, TDD, CI/CD) and shipped a consumer cruise aggregation platform.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <header>
+        <h3>Team Lead / Head of Front End <span class="company">Yandex LLC</span></h3>
+        <time>Oct 2007 – Feb 2016</time>
+      </header>
+      <p class="stack">JavaScript, Python, Java, Lua, XSL</p>
+      <ul>
+        <li>Cut core page response time from about 1s to 0.2s by moving rendering to server-side V8, on services handling hundreds of millions of requests a day.</li>
+        <li>Joined as an individual contributor and became Head of Front End for Yandex Music and Maps. Built several teams and introduced Scrum and coding guidelines.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ======================== SKILLS & EDUCATION ======================== -->
+  <!-- One row = one <dt> (label) followed by one <dd> (text). -->
+  <section class="divided">
+    <h2>Skills &amp; Education</h2>
+    <dl>
+      <dt>Programming</dt>
+      <dd>TypeScript/JavaScript, Python (FastAPI, PyTorch, pytest), Go, SQL; Svelte, React, Node.js, GraphQL.</dd>
+
+      <dt>AI tooling</dt>
+      <dd>AI coding agents and agentic workflows, LLM applications, model and prompt evaluation, embedding search (CLIP).</dd>
+
+      <dt>Infrastructure</dt>
+      <dd>AWS, Docker, Kubernetes, GitHub Actions, GitLab CI, Snowflake, DuckDB, PostgreSQL.</dd>
+
+      <dt>Languages</dt>
+      <dd>English (fluent), German (B2), Russian (native).</dd>
+
+      <dt>Education</dt>
+      <dd>M.Sc. in Applied Mathematics and Computer Science, South Ural State University, 1998 – 2003</dd>
+    </dl>
+  </section>
+
+</body>
+</html>
