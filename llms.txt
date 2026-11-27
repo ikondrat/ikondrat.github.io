@@ -10,6 +10,7 @@ This is a personal site with three pages. Everything is plain HTML and can be re
 - Main work: wrote most of the initial version of LightlyStudio ahead of its public release in October 2025; built its 3D point cloud labeling workflow with Three.js; made very large MCAP recordings play back smoothly from cloud storage; designed the architecture of its enterprise edition
 - Earlier: Engineering Manager and Senior Software Engineer at Crowdhouse (2019 to 2024), where he led a cross-functional team of 10+ engineers, built single sign-on and parts of customer onboarding, introduced GraphQL federation and led the migration to TypeScript
 - Earlier: swisspeers, HolidayCheck and Nezasa (2016 to 2019)
+- Earlier: Yandex (2005 to 2016), where he joined as an engineer, developed Mail, Maps and the home page, and rose to lead the front-end department
 - Stack: TypeScript, Svelte, React, Three.js, Python, FastAPI, SQLModel, GraphQL, DuckDB, PostgreSQL, AWS, Docker
 - Languages: English (fluent), German (B2), Russian (native), Spanish (basic)
 - Location: Zurich, Switzerland
@@ -17,7 +18,7 @@ This is a personal site with three pages. Everything is plain HTML and can be re
 ## Pages
 
 - [Home](https://ikondrat.github.io/): short introduction, selected work, side projects and contact details
-- [Work](https://ikondrat.github.io/work/): case studies of LightlyStudio, 3D point cloud labeling, MCAP playback, the enterprise edition, Crowdhouse, swisspeers, HolidayCheck and Nezasa
+- [Work](https://ikondrat.github.io/work/): case studies of LightlyStudio, 3D point cloud labeling, MCAP playback, the enterprise edition, Crowdhouse, swisspeers, HolidayCheck, Nezasa and Yandex
 - [CV](https://ikondrat.github.io/cv/): the full CV as a web page
 - [CV as plain text](https://ikondrat.github.io/cv/cv.md): the same CV in Markdown
 - [CV as PDF](https://ikondrat.github.io/cv/cv.pdf): one page
