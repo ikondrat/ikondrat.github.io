@@ -138,6 +138,11 @@ h2 {
   margin-top: 4px;
   font-size: 16px;
 }
+.rows p a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.rows p a:hover { text-decoration: underline; }
 .rows.compact > li { padding: 12px 0; }
 .rows.compact p {
   margin: 0;
