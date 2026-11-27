@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>Kondrat Shmoylov CV</title>
-  <meta name="description" content="CV of Kondrat Shmoylov, Senior Software Engineer in Zurich: TypeScript and AI tooling.">
+  <meta name="description" content="CV of Kondrat Shmoylov, Senior Software Engineer in Zurich: computer vision and robotics data tooling, TypeScript and Python.">
   <!-- The sheet is A4 wide (794px); this makes phones zoom out to fit it. -->
   <meta name="viewport" content="width=850">
 
@@ -25,7 +25,7 @@
   <header class="header">
     <div>
       <h1>Kondrat Shmoylov</h1>
-      <p class="headline">Senior Software Engineer, TypeScript &amp; AI Tooling</p>
+      <p class="headline">Senior Software Engineer, Computer Vision &amp; Robotics Data Tooling</p>
     </div>
     <ul class="contact">
       <li><a href="mailto:kondrat.shmoylov@gmail.com">kondrat.shmoylov@gmail.com</a></li>
@@ -40,11 +40,12 @@
   <section>
     <h2>Profile</h2>
     <p>
-      Engineer in Zurich who works from the TypeScript interface down to the platform underneath.
-      Introduced GraphQL federation at Crowdhouse so each team could ship on its own, cut page
-      response from 1s to 0.2s at Yandex, and now build the open-source Lightly Studio with AI
-      coding agents in the daily workflow. I prove architecture in code first, then agree API
-      boundaries so other teams can build on it.
+      Engineer in Zurich with more than 20 years of building complex software products and the
+      engineering systems that let teams ship them reliably. Worked on products used by millions
+      at Yandex, led engineering for a regulated fintech platform at Crowdhouse, and now build
+      LightlyStudio, an open-source platform for computer vision and robotics data, across the
+      Svelte/TypeScript interface and the Python backend. I returned to a hands-on role by choice:
+      I do my best work close to both the code and the product.
     </p>
   </section>
 
@@ -56,16 +57,16 @@
 
     <article class="job">
       <header>
-        <h3>Senior Software Engineer <span class="company">Lightly AI</span></h3>
-        <time>Mar 2024 – Present</time>
+        <h3>Senior Full-Stack Engineer, Computer Vision &amp; Robotics Data <span class="company">Lightly AI</span></h3>
+        <time>Apr 2024 – Present</time>
       </header>
-      <p class="stack">TypeScript, Svelte, Python, FastAPI, DuckDB, PyTorch, CLIP, Docker, GitHub Actions</p>
+      <p class="stack">TypeScript, Svelte 5, SvelteKit, Three.js, TanStack Query, Python, FastAPI, SQLModel, DuckDB, PostgreSQL, MCAP, ROS 2 data</p>
       <ul>
-        <li>Took Lightly Studio, an open-source tool for curating computer vision datasets, from an early prototype to a public release, working across the Python/FastAPI backend and the Svelte/TypeScript interface. Over 300 merged pull requests so far.</li>
-        <li>Extended the tool from images to video (indexing, playback, annotation overlays), so video datasets can be curated in the same place.</li>
-        <li>Added text and image search over CLIP embeddings, with threshold calibration and benchmarks, and filtering by regions selected on the embedding plot. Designed DuckDB-based data handling for large datasets.</li>
-        <li>Built the model evaluation workflow: users start an evaluation run and compare ground truth with predictions in a confusion matrix and per-run details. Added checks for prompt and threshold sensitivity and dataset drift, so results can be trusted in production.</li>
-        <li>Turned customer workflows into product features, working with ML researchers on what to build first and what to leave out.</li>
+        <li>Wrote most of the initial version of LightlyStudio, an open-source platform for curating, labeling and debugging computer vision and robotics datasets, ahead of its public release in October 2025. Over 340 merged changes since.</li>
+        <li>Designed the application architecture of the enterprise edition: how it integrates the open-source package, how authentication works and how the auth context is propagated through the application. Built user management and the admin dashboard on top.</li>
+        <li>Researched how robotics teams curate and label LiDAR and camera data, then built the point cloud workflow with Three.js: cuboid annotation with heading, multi-frame point cloud accumulation, RGB projection from cameras onto the point cloud, annotations projected onto synchronized camera views, an object track timeline, and undo/redo for 3D annotations.</li>
+        <li>Made very large MCAP recordings play back smoothly, reading camera and LiDAR data live from cloud storage, through parallel reads, caching of decoded frames and point clouds, and indexing of recordings in S3.</li>
+        <li>Also built video support, text and image search over CLIP embeddings, and the model evaluation workflow.</li>
         <li>Set up the repository so AI coding agents read our coding guidelines before editing a file, and use agentic tooling in daily work. Maintain CI/CD and Docker builds, and mentor engineers on backend design and testing.</li>
       </ul>
     </article>
@@ -73,26 +74,28 @@
     <article class="job">
       <header>
         <h3>Engineering Manager / Senior Software Engineer <span class="company">Crowdhouse AG</span></h3>
-        <time>Jun 2019 – Mar 2024</time>
+        <time>Nov 2019 – Feb 2024</time>
       </header>
       <p class="stack">TypeScript, GraphQL, Go, Python, AWS (SQS, CodePipeline), Snowflake, Docker, GitLab CI</p>
       <ul>
         <li>Introduced GraphQL federation across teams, which let each team deploy on its own and made incidents easier to isolate.</li>
-        <li>Promoted to engineering manager after two years. Led 5–8 backend and full-stack engineers while still writing code: hiring, 1:1s, sprint and roadmap planning.</li>
+        <li>Promoted to Engineering Manager in June 2021. Led a cross-functional team of 10+ engineers while still writing code, hired and onboarded 6+ engineers, and introduced 1:1s, performance reviews and a career progression framework.</li>
         <li>Led the Propportunity launch, agreeing scope, order of work and trade-offs with product and management and delivering across several dependent workstreams.</li>
-        <li>Shipped Crowdhouse's first LLM feature, a recommendation service, from idea to production with monitoring and alerting in the first release.</li>
+        <li>Shipped Crowdhouse's first LLM feature, a recommendation service, from idea to production with monitoring and alerting.</li>
         <li>Ran incident response and post-mortems for a regulated product that needed a full audit trail.</li>
       </ul>
     </article>
 
     <article class="job">
       <header>
-        <h3>Senior Software Engineer <span class="company">Swisspeers AG, HolidayCheck AG, Nezasa AG</span></h3>
+        <h3>Software Engineer / Front End Engineer <span class="company">swisspeers, HolidayCheck, Nezasa</span></h3>
         <time>Feb 2016 – Sep 2019</time>
       </header>
-      <p class="stack">TypeScript, React, Node.js, Scala, C# / .NET, PostgreSQL, MongoDB, Azure</p>
+      <p class="stack">TypeScript, React, Ember, Node.js, Scala, C# / .NET, PostgreSQL, MongoDB, Azure</p>
       <ul>
-        <li>Rewrote and modernised web platforms at three Swiss product companies (SPA migrations, TDD, CI/CD) and shipped a consumer cruise aggregation platform.</li>
+        <li><strong>swisspeers</strong> (Nov 2018 – Sep 2019): shipped product features for a Swiss SME lending platform in a regulated fintech environment.</li>
+        <li><strong>HolidayCheck</strong> (Mar – Jul 2018): joined a small team building a new cruise-travel product from zero (architecture and web app).</li>
+        <li><strong>Nezasa</strong> (Feb 2016 – Feb 2018): owned the travel platform's frontend, introduced TDD and CI, delivered a new Ember CLI version.</li>
       </ul>
     </article>
 
@@ -115,7 +118,10 @@
     <h2>Skills &amp; Education</h2>
     <dl>
       <dt>Programming</dt>
-      <dd>TypeScript/JavaScript, Python (FastAPI, PyTorch, pytest), Go, SQL; Svelte, React, Node.js, GraphQL.</dd>
+      <dd>TypeScript/JavaScript, Python (FastAPI, SQLModel, PyTorch, pytest), Go, SQL; Svelte, Three.js, React, Node.js, GraphQL.</dd>
+
+      <dt>3D &amp; robotics</dt>
+      <dd>Point clouds and LiDAR, cuboid annotation, camera-to-point-cloud projection, MCAP, ROS 2 data.</dd>
 
       <dt>AI tooling</dt>
       <dd>AI coding agents and agentic workflows, LLM applications, model and prompt evaluation, embedding search (CLIP).</dd>
@@ -124,7 +130,7 @@
       <dd>AWS, Docker, Kubernetes, GitHub Actions, GitLab CI, Snowflake, DuckDB, PostgreSQL.</dd>
 
       <dt>Languages</dt>
-      <dd>English (fluent), German (B2), Russian (native).</dd>
+      <dd>English (fluent), German (B2), Russian (native), Spanish (basic).</dd>
 
       <dt>Education</dt>
       <dd>M.Sc. in Applied Mathematics and Computer Science, South Ural State University, 1998 – 2003</dd>
