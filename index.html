@@ -10,13 +10,10 @@
        two font variables at the top of cv.css. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600">
 
   <!-- All styling lives in cv.css. This file holds only the content. -->
   <link rel="stylesheet" href="cv.css">
-
-  <!-- In a browser, fit.js sizes the text so the whole CV fits one screen. -->
-  <script src="fit.js" defer></script>
 </head>
 <body>
 
@@ -37,6 +34,9 @@
     </ul>
   </header>
 
+  <!-- <main> holds the profile and the experience: the wide column on the web. -->
+  <main>
+
   <!-- ============================== PROFILE ============================= -->
   <section class="profile">
     <h2>Profile</h2>
@@ -49,8 +49,6 @@
       I do my best work close to both the code and the product.
     </p>
   </section>
-
-  <main>
 
   <!-- ============================ EXPERIENCE ============================ -->
   <!-- To add a job: copy one whole <article class="job"> … </article> block.
@@ -115,6 +113,8 @@
     </article>
   </section>
 
+  </main>
+
   <!-- ======================== SKILLS & EDUCATION ======================== -->
   <!-- One row = one <dt> (label) followed by one <dd> (text). -->
   <section class="divided">
@@ -139,8 +139,6 @@
       <dd>M.Sc. in Applied Mathematics and Computer Science, South Ural State University, 1998 – 2003</dd>
     </dl>
   </section>
-
-  </main>
 
 </body>
 </html>

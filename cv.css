@@ -16,15 +16,15 @@
 
   /* Fonts (loaded in cv.html from Google Fonts) */
   --serif: "Newsreader", Georgia, serif;
-  --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
 
   /* Font sizes */
   --size-name: 40px;
   --size-headline: 14px;
   --size-job: 15px;
-  --size-body: 11.5px;
-  --size-small: 11px;     /* contact, dates, skills */
-  --size-stack: 10.5px;
+  --size-body: 11px;
+  --size-small: 10.5px;     /* contact, dates, skills */
+  --size-stack: 10px;
   --size-section: 10px;
 
   /* Spacing */
@@ -185,10 +185,10 @@ dt { font-weight: 600; }
    The PDF always uses SETTINGS above.
 
    There are two browser layouts:
-   1. Reading layout: one scrolling column. Used on phones, small windows,
-      and when JavaScript is off.
-   2. One-screen layout (html.fit): several columns, sized by fit.js so the
-      whole CV fits the window without scrolling. */
+   1. Reading layout: one column. Used on phones and narrow windows.
+   2. Sidebar layout: a centered sheet with name, contact details and
+      skills on the left, profile and experience on the right.
+      Used when the window is at least 960px wide. */
 .download { display: none; }
 
 /* ----- 1. Reading layout ----- */
@@ -283,108 +283,67 @@ dt { font-weight: 600; }
   dd { margin-bottom: 12px; }
 }
 
-/* ----- 2. One-screen layout ----- */
-/* fit.js adds the "fit" class and sets two values:
-     --f     body text size, the largest that still fits the window
-     --cols  number of columns for experience and skills
-   Every size below is a multiple of --f, so the page scales as one piece.
-
-   Top band:  name | profile | contact details
-   Below it:  experience and skills flow through --cols columns. */
-@media screen {
-  html.fit {
-    --size-body: var(--f);
-    --size-name: calc(var(--f) * 2.7);
-    --size-headline: calc(var(--f) * 1.15);
-    --size-job: calc(var(--f) * 1.2);
-    --size-small: calc(var(--f) * 0.94);
-    --size-stack: calc(var(--f) * 0.88);
-    --size-section: calc(var(--f) * 0.78);
-
-    --page-margin: calc(var(--f) * 2.6);
-    --line: 1.42;
-    --gap-section: calc(var(--f) * 1.2);
-    --gap-job: calc(var(--f) * 1);
-    --gap-bullet: calc(var(--f) * 0.22);
-    --label-width: calc(var(--f) * 7.4);
-
-    background: #fff;
+/* ----- 2. Sidebar layout ----- */
+@media screen and (min-width: 960px) {
+  :root {
+    --side: 330px;          /* width of the sidebar */
+    --size-name: 40px;
+    --size-headline: 17px;
+    --size-job: 19px;
+    --size-body: 15.5px;
+    --size-small: 14px;
+    --size-stack: 13.5px;
+    --size-section: 12px;
+    --gap-job: 26px;
   }
 
-  html.fit body {
+  body {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    column-gap: calc(var(--f) * 3.2);
-    align-content: start;
-    max-width: none;
-    min-height: 100vh;
+    grid-template-columns: var(--side) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 48px;
+    max-width: 1200px;
+    margin: 32px auto 64px;
+    padding: 0 56px 0 0;
+    background: linear-gradient(90deg, #eef3f4 var(--side), #fff 0);
+  }
+
+  /* Left: name and contact details, then skills */
+  .header,
+  body > section.divided {
+    grid-column: 1;
     margin: 0;
-    padding-top: calc(var(--f) * 1.1);
-    padding-bottom: calc(var(--f) * 1.2);
-    box-shadow: none;
-  }
-
-  /* Top band. The header box itself dissolves so that the name and the
-     contact details can sit left and right of the profile. */
-  html.fit .header { display: contents; }
-  html.fit .header > div { grid-area: 1 / 1; }
-  html.fit .profile {
-    grid-area: 1 / 2;
-    max-width: calc(var(--f) * 46);
-    margin: 0;
-    padding-top: calc(var(--f) * 0.45);
-  }
-  html.fit .contact {
-    grid-area: 1 / 3;
-    padding-top: calc(var(--f) * 0.45);
-    line-height: 1.5;
-  }
-  html.fit .headline { margin-top: calc(var(--f) * 0.2); }
-  html.fit h2 { margin-bottom: calc(var(--f) * 0.4); }
-
-  /* Experience and skills */
-  html.fit main {
-    grid-area: 3 / 1 / auto / -1;
-    margin-top: calc(var(--f) * 1);
-    padding-top: calc(var(--f) * 1);
-    border-top: 1px solid var(--rule);
-    column-count: var(--cols);
-    column-gap: calc(var(--f) * 2.8);
-  }
-
-  /* Spacing goes below each block, so every column starts at the same height. */
-  html.fit main section,
-  html.fit main section.divided {
-    margin: 0 0 var(--gap-section);
-    padding: 0;
     border: 0;
+    padding: 0 30px 0 40px;
   }
-  html.fit main section:first-child > h2 { column-span: all; }
-  html.fit section.divided { break-inside: avoid; }
-
-  html.fit .job,
-  html.fit .job + .job {
-    margin: 0 0 var(--gap-job);
-    padding: 0;
+  .header {
+    grid-row: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    padding-top: 40px;
   }
-  html.fit .job header { gap: calc(var(--f) * 1); }
-  html.fit .company { white-space: normal; }
-  html.fit .stack { margin: calc(var(--f) * 0.3) 0 calc(var(--f) * 0.45); }
-  html.fit .job li { padding-left: calc(var(--f) * 1.05); }
-  html.fit .job li::before {
-    top: calc((1lh - var(--f) * 0.32) / 2);
-    width: calc(var(--f) * 0.32);
-    height: calc(var(--f) * 0.32);
+  .contact { text-align: left; }
+  body > section.divided {
+    grid-row: 2;
+    padding-top: 36px;
+    padding-bottom: 48px;
   }
+  dl {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+  dd { margin-bottom: 12px; }
 
-  html.fit dl { row-gap: calc(var(--f) * 0.35); }
-}
-
-/* Not wide enough for a three-part top band: the profile gets its own row. */
-@media screen and (max-width: 1199px) {
-  html.fit .profile {
-    grid-area: 2 / 1 / auto / -1;
-    max-width: none;
-    padding-top: calc(var(--f) * 0.9);
+  /* Right: profile, then experience */
+  main {
+    grid-area: 1 / 2 / 3 / 3;
+    padding: 46px 0 56px;
+  }
+  .profile { margin: 0; }
+  main > section + section {
+    margin-top: 30px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
   }
 }
